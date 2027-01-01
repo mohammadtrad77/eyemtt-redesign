@@ -441,9 +441,8 @@ export function createGlobe({ canvas, dests, origins, labels, rtl = true, mapUrl
     });
 
     // labels inside .world-stage
-    const mobile = W < 440;
-    const pillW = mobile ? 96 : 138;
-    const pillH = mobile ? 30 : 36;
+    const pillW = W < 360 ? 84 : W < 440 ? 96 : 138;
+    const pillH = W < 440 ? 30 : 36;
     const computed = labels.map((l) => {
       const mk = l.kind === 'dest' ? markers[l.index] : hubs[l.index];
       tmp.copy(mk.g.position).applyMatrix4(globe.matrixWorld);
@@ -453,7 +452,7 @@ export function createGlobe({ canvas, dests, origins, labels, rtl = true, mapUrl
       const p = tmp.clone().project(camera);
       const x = (p.x * 0.5 + 0.5) * W, y = (-p.y * 0.5 + 0.5) * H;
       const isFocused = state.focus !== null && l.kind === 'dest' && state.focus === l.index;
-      const flip = state.rtl ? (x - 14 - pillW < 10) : (x + 14 + pillW > W - 10);
+      const flip = state.rtl ? (x - 14 - pillW < 8) : (x + 14 + pillW > W - 8);
       const goesLeft = state.rtl ? !flip : flip;
       const boxCx = goesLeft ? (x - 14 - pillW * 0.5) : (x + 14 + pillW * 0.5);
       const inBounds = isFocused

@@ -431,7 +431,8 @@ $('.plan-ticket-wrap').addEventListener('pointerleave', () => { tilt.inside = fa
 gsap.ticker.add((t) => {
   if (!tilt.inside) { tilt.tx = Math.sin(t * 0.7) * 0.6; tilt.ty = Math.cos(t * 0.5) * 0.35; }
   tilt.x += (tilt.tx - tilt.x) * 0.08; tilt.y += (tilt.ty - tilt.y) * 0.08;
-  ticket.style.transform = `rotateY(${tilt.x * 14}deg) rotateX(${-tilt.y * 12}deg) translateY(${Math.sin(t * 1.2) * 4}px)`;
+  const k = window.innerWidth < 760 ? 0.28 : 1;
+  ticket.style.transform = `rotateY(${tilt.x * 14 * k}deg) rotateX(${-tilt.y * 12 * k}deg) translateY(${Math.sin(t * 1.2) * 4 * k}px)`;
   ticket.style.setProperty('--mx', (tilt.x + 1) / 2); ticket.style.setProperty('--my', (tilt.y + 1) / 2);
 });
 
